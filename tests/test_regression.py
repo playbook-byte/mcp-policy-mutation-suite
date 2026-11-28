@@ -1,0 +1,75 @@
+from copy import deepcopy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from mcp_policy_mutation.core import evaluate
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class RegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = json.loads((ROOT / "examples" / "sample.json").read_text())
+
+    def run_cli(self, source, output=None):
+        command = [sys.executable, "-m", "mcp_policy_mutation", "--input", str(source)]
+        if output:
+            command.extend(["--output", str(output)])
+        environment = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+        return subprocess.run(command, capture_output=True, text=True, env=environment)
+
+    def test_original_fixture_passes(self):
+        self.assertTrue(evaluate(self.fixture)["passed"])
+
+    def test_cli_and_core_agree(self):
+        run = self.run_cli(ROOT / "examples" / "sample.json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), evaluate(self.fixture))
+
+    def test_invalid_input_preserves_existing_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "invalid.json"
+            output = Path(folder) / "report.json"
+            source.write_text("{invalid-json")
+            output.write_text("previous")
+            run = self.run_cli(source, output)
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(output.read_text(), "previous")
+
+    def test_duplicate_json_keys_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "duplicate.json"
+            source.write_text('{"x": 1, "x": 2}')
+            self.assertEqual(self.run_cli(source).returncode, 2)
+
+    def test_input_cannot_be_overwritten(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "sample.json"
+            original = json.dumps(self.fixture)
+            source.write_text(original)
+            self.assertEqual(self.run_cli(source, source).returncode, 2)
+            self.assertEqual(source.read_text(), original)
+
+    def test_missing_deny_case_leaves_mutant_alive(self):
+        payload = deepcopy(self.fixture)
+        payload["cases"] = [{"tool": "read", "expected": True}]
+        self.assertFalse(evaluate(payload)["passed"])
+
+    def test_baseline_failure_blocks_pass(self):
+        payload = deepcopy(self.fixture)
+        payload["cases"][0]["expected"] = False
+        self.assertFalse(evaluate(payload)["passed"])
+
+    def test_expected_requires_boolean(self):
+        payload = deepcopy(self.fixture)
+        payload["cases"][0]["expected"] = 1
+        with self.assertRaises(ValueError):
+            evaluate(payload)
+
+
+if __name__ == "__main__":
+    unittest.main()
