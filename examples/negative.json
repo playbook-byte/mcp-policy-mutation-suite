@@ -1,0 +1,13 @@
+{
+  "policy": {
+    "allow_tools": [
+      "read"
+    ]
+  },
+  "cases": [
+    {
+      "tool": "read",
+      "expected": true
+    }
+  ]
+}

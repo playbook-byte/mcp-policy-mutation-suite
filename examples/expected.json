@@ -1,0 +1,16 @@
+{
+  "baseline_failures": [],
+  "cases": 2,
+  "mutants": [
+    {
+      "killed_by": [
+        1
+      ],
+      "operator": "replace_allow_list_with_wildcard"
+    }
+  ],
+  "mutants_killed": 1,
+  "mutants_total": 1,
+  "passed": true,
+  "profile": "local-allow-list-v1"
+}
