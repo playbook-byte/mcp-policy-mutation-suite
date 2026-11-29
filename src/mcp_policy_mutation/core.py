@@ -1,8 +1,10 @@
 """A local allow-list mutation example with an independent case oracle."""
+
 from copy import deepcopy
 
 
-def evaluate(payload):
+def evaluate_legacy(payload):
+    """Preserve the original allow-list fixture contract."""
     policy = payload.get("policy")
     cases = payload.get("cases")
     if not isinstance(policy, dict) or not isinstance(cases, list) or not cases:
@@ -19,12 +21,14 @@ def evaluate(payload):
     def permits(current, tool):
         return tool in current["allow_tools"] or "*" in current["allow_tools"]
 
-    baseline_failures = [i for i, case in enumerate(cases)
-                         if permits(policy, case["tool"]) != case["expected"]]
+    baseline_failures = [
+        i for i, case in enumerate(cases) if permits(policy, case["tool"]) != case["expected"]
+    ]
     mutant = deepcopy(policy)
     mutant["allow_tools"] = ["*"]
-    killed_by = [i for i, case in enumerate(cases)
-                 if permits(mutant, case["tool"]) != case["expected"]]
+    killed_by = [
+        i for i, case in enumerate(cases) if permits(mutant, case["tool"]) != case["expected"]
+    ]
     return {
         "profile": "local-allow-list-v1",
         "passed": not baseline_failures and bool(killed_by),
@@ -34,3 +38,12 @@ def evaluate(payload):
         "mutants_killed": int(bool(killed_by)),
         "mutants_total": 1,
     }
+
+
+def evaluate(payload: dict) -> dict:
+    """Dispatch explicit v2 requests while preserving unversioned Day 1 inputs."""
+    if "schema_version" in payload:
+        from .metrics import evaluate_scoped
+
+        return evaluate_scoped(payload)
+    return evaluate_legacy(payload)

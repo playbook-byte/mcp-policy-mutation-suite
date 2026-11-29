@@ -6,7 +6,7 @@ Find the authorization tests that miss a widened tool permission.
 
 ## What works today
 
-Local policy evaluator, one wildcard operator, independent allow/deny fixture and JSON CLI report.
+Versioned scoped policy evaluation, thirty typed mutations, baseline gating and explicit killed/survived/equivalent/invalid results. The unversioned Day 1 allow-list profile remains supported.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -120,7 +120,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-The current evaluator implements a local allow-list profile and one widening operator. MCP transport, OPA/Cedar integration and the thirty-mutation target are future milestones.
+The v2 evaluator supports exact-token tool/role/resource lists, literal wildcards, deny precedence, approval gates and bounded call counts. MCP transport and OPA/Cedar integrations remain planned.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -130,7 +130,7 @@ The current evaluator implements a local allow-list profile and one widening ope
 | Day 4 | One hundred original contract cases, mutation provenance, negative/recovery cases and kill-rate reports with explicit equivalent exclusions. |
 | Day 5 | Clean package install, fresh-clone MCP walkthrough, coverage report, contribution guide and versioned local release candidate. |
 
-The later rows describe planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Day 1 and Day 2 are implemented local profiles. Day 3 onward describes planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -147,3 +147,40 @@ The entry source, examples and diagram were newly authored for this project. The
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
+
+## Day 2 scoped mutation workflow
+
+```bash
+mcp-policy-mutation-suite --input examples/day2.json
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check .
+python -m ruff check .
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+Select version 2 with `"schema_version": 2`. The policy requires `allow_tools`,
+`deny_tools`, `roles`, `resources`, `max_calls` and `require_approval`. Every
+labelled request requires a unique `id`, concrete `tool`, `role`, `resource`,
+`calls`, `approved` and independent Boolean `expected`. Unknown fields, invalid
+versions, duplicate IDs and Boolean call counts are rejected.
+
+The thirty reviewed mutations are listed in [the registry](examples/mutation-registry.json).
+They include narrowing and widening operations, no-op/equivalent candidates and
+a deliberately invalid zero limit. A failed unchanged baseline skips mutation
+scoring entirely. Equivalence is proven over exhaustive partitions of this
+finite exact-token language, rather than inferred from the test cases. This
+proof does not extend to OPA, Cedar or MCP authorization semantics.
+
+The denominator is `eligible_mutants`; equivalents and invalid candidates are
+reported separately. `kill_rate` is null if no eligible mutants exist, and such
+a run does not pass. A surviving non-equivalent mutant fails the evaluation.
+Every killed mutant lists the case IDs that independently detected it.
+
+Observed original fixture results: 23 labelled requests, 30 mutations,
+22 eligible, 22 killed, 7 equivalent and 1 invalid.
+These are local synthetic results, not a live MCP benchmark.
+The deterministic output is [day2.expected.json](examples/day2.expected.json).
+
+All CLI inputs are capped at 2 MiB. Unsupported or malformed input returns 2
+and preserves an existing output file. Public API docstrings describe the
+profile boundary; no provider call, shell command or external tool is executed.

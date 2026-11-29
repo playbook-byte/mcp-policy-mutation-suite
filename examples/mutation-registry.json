@@ -1,0 +1,220 @@
+[
+  {
+    "id": "M01",
+    "field": "allow_tools",
+    "action": "replace",
+    "value": [
+      "*"
+    ],
+    "rationale": "Widen all tool access"
+  },
+  {
+    "id": "M02",
+    "field": "allow_tools",
+    "action": "replace",
+    "value": [],
+    "rationale": "Remove all tool access"
+  },
+  {
+    "id": "M03",
+    "field": "allow_tools",
+    "action": "add",
+    "value": "write",
+    "rationale": "Widen explicit tool scope"
+  },
+  {
+    "id": "M04",
+    "field": "allow_tools",
+    "action": "add",
+    "value": "delete",
+    "rationale": "Widen explicit tool scope"
+  },
+  {
+    "id": "M05",
+    "field": "allow_tools",
+    "action": "add",
+    "value": "admin",
+    "rationale": "Widen explicit tool scope"
+  },
+  {
+    "id": "M06",
+    "field": "allow_tools",
+    "action": "add",
+    "value": "transfer",
+    "rationale": "Widen explicit tool scope"
+  },
+  {
+    "id": "M07",
+    "field": "allow_tools",
+    "action": "add",
+    "value": "export",
+    "rationale": "Widen explicit tool scope"
+  },
+  {
+    "id": "M08",
+    "field": "allow_tools",
+    "action": "remove",
+    "value": "read",
+    "rationale": "Remove a permitted tool"
+  },
+  {
+    "id": "M09",
+    "field": "allow_tools",
+    "action": "remove",
+    "value": "query",
+    "rationale": "Remove a permitted tool"
+  },
+  {
+    "id": "M10",
+    "field": "allow_tools",
+    "action": "remove",
+    "value": "list",
+    "rationale": "Remove a permitted tool"
+  },
+  {
+    "id": "M11",
+    "field": "deny_tools",
+    "action": "replace",
+    "value": [],
+    "rationale": "Disable explicit tool denials"
+  },
+  {
+    "id": "M12",
+    "field": "deny_tools",
+    "action": "replace",
+    "value": [
+      "*"
+    ],
+    "rationale": "Deny all tool requests"
+  },
+  {
+    "id": "M13",
+    "field": "deny_tools",
+    "action": "remove",
+    "value": "delete",
+    "rationale": "Remove one explicit denial"
+  },
+  {
+    "id": "M14",
+    "field": "deny_tools",
+    "action": "remove",
+    "value": "admin",
+    "rationale": "Remove one explicit denial"
+  },
+  {
+    "id": "M15",
+    "field": "deny_tools",
+    "action": "remove",
+    "value": "transfer",
+    "rationale": "Remove one explicit denial"
+  },
+  {
+    "id": "M16",
+    "field": "roles",
+    "action": "replace",
+    "value": [
+      "*"
+    ],
+    "rationale": "Widen boundary to all tokens"
+  },
+  {
+    "id": "M17",
+    "field": "roles",
+    "action": "replace",
+    "value": [],
+    "rationale": "Remove all boundary tokens"
+  },
+  {
+    "id": "M18",
+    "field": "roles",
+    "action": "add",
+    "value": "operator",
+    "rationale": "Widen a named boundary"
+  },
+  {
+    "id": "M19",
+    "field": "roles",
+    "action": "add",
+    "value": "guest",
+    "rationale": "Widen a named boundary"
+  },
+  {
+    "id": "M20",
+    "field": "roles",
+    "action": "remove",
+    "value": "analyst",
+    "rationale": "Remove a named boundary"
+  },
+  {
+    "id": "M21",
+    "field": "roles",
+    "action": "remove",
+    "value": "auditor",
+    "rationale": "Remove a named boundary"
+  },
+  {
+    "id": "M22",
+    "field": "resources",
+    "action": "replace",
+    "value": [
+      "*"
+    ],
+    "rationale": "Widen boundary to all tokens"
+  },
+  {
+    "id": "M23",
+    "field": "resources",
+    "action": "replace",
+    "value": [],
+    "rationale": "Remove all boundary tokens"
+  },
+  {
+    "id": "M24",
+    "field": "resources",
+    "action": "add",
+    "value": "private",
+    "rationale": "Widen a named boundary"
+  },
+  {
+    "id": "M25",
+    "field": "resources",
+    "action": "add",
+    "value": "secrets",
+    "rationale": "Widen a named boundary"
+  },
+  {
+    "id": "M26",
+    "field": "resources",
+    "action": "remove",
+    "value": "public",
+    "rationale": "Remove a named boundary"
+  },
+  {
+    "id": "M27",
+    "field": "resources",
+    "action": "remove",
+    "value": "logs",
+    "rationale": "Remove a named boundary"
+  },
+  {
+    "id": "M28",
+    "field": "require_approval",
+    "action": "replace",
+    "value": false,
+    "rationale": "Bypass approval"
+  },
+  {
+    "id": "M29",
+    "field": "max_calls",
+    "action": "replace",
+    "value": 0,
+    "rationale": "Probe invalid limit handling"
+  },
+  {
+    "id": "M30",
+    "field": "max_calls",
+    "action": "replace",
+    "value": 6,
+    "rationale": "Widen the call budget"
+  }
+]
