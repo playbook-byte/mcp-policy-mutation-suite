@@ -6,7 +6,7 @@ Find the authorization tests that miss a widened tool permission.
 
 ## What works today
 
-Versioned scoped policy evaluation, thirty typed mutations, baseline gating and explicit killed/survived/equivalent/invalid results. The unversioned Day 1 allow-list profile remains supported.
+Versioned scoped policy evaluation, thirty typed mutations, baseline gating and explicit killed/survived/equivalent/invalid results. Actual local MCP stdio and optional pinned OPA CLI adapters now exercise the mutation decisions. The unversioned Day 1 allow-list profile remains supported.
 
 This development checkpoint provides a local input-to-report workflow, original fixtures, positive and negative regressions, package installation and CI. Python 3.10+ is required. The runtime uses the Python standard library.
 
@@ -184,3 +184,15 @@ The deterministic output is [day2.expected.json](examples/day2.expected.json).
 All CLI inputs are capped at 2 MiB. Unsupported or malformed input returns 2
 and preserves an existing output file. Public API docstrings describe the
 profile boundary; no provider call, shell command or external tool is executed.
+
+## Day 3: actual local adapter execution
+
+```bash
+mcp-policy-mutation-suite --input examples/day3.json
+# Optional; select an independently verified OPA 1.0.1 executable explicitly:
+mcp-policy-mutation-suite --input examples/day3-opa.json --opa-binary /absolute/path/to/opa
+```
+
+[Adapter profiles, supported fields and limits](docs/adapter-profiles.md) document the pinned MCP 2025-06-18 decision-only server and OPA 1.0.1 fixed Rego query. These adapters preserve labelled case IDs and feed actual process results into baseline/mutation scoring. Fixtures are synthetic; no external tools, production resources or paid APIs run. The optional OPA binary is never fetched by the package.
+
+The default test suite runs the actual bundled MCP server. Set `PLAYBOOK_OPA_BINARY` to select the optional real OPA test; otherwise that one integration test is explicitly skipped. CI selects and checksum-verifies the official Linux OPA binary. New runtime subprocesses are bounded and source/package behavior is checked together.

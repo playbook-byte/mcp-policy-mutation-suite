@@ -19,3 +19,6 @@ reports/
 .coverage
 .pytest_cache/
 .DS_Store
+
+# Public supported adapter contract
+!docs/adapter-profiles.md

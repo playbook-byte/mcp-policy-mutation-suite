@@ -36,3 +36,13 @@ should explain the supported profile and security invariants in docstrings.
 Version 2 dispatch is explicit; preserve unversioned Day 1 compatibility.
 Input JSON is limited to 2 MiB and malformed/over-deep inputs retain exit code 2.
 Keep live integrations out of offline profiles. Do not publish .planning or local receipts.
+
+## Day 3 integration invariants
+
+Preserve the dated MCP profile, strict case/result identity and lifecycle handshake.
+Only the fixed bundled effect-free server may be launched by recorded input.
+OPA requires an explicitly selected executable and exact supported version; never
+execute fixture-supplied commands, Rego, endpoints or credentials. Treat undefined
+or partial decisions as validation failures, not false/deny. Keep optional test
+skips distinct from actual OPA evidence. Regenerate Day 3 expected examples only
+from observed CLI output; preserve earlier fixtures and compatibility.

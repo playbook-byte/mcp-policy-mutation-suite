@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import os
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -39,6 +40,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--opa-binary", type=Path, help="Explicit OPA 1.0.1 executable for the optional OPA profile"
+    )
     args = parser.parse_args()
     try:
         if args.output and args.input.resolve() == args.output.resolve():
@@ -55,7 +59,7 @@ def main():
         )
         if not isinstance(payload, dict):
             raise ValueError("the input root must be an object")
-        report = evaluate(payload)
+        report = evaluate(payload, opa_binary=args.opa_binary)
         encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -73,6 +77,14 @@ def main():
         else:
             sys.stdout.write(encoded)
         return 0 if report["passed"] else 1
-    except (ValueError, TypeError, KeyError, OSError, UnicodeError, RecursionError):
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        OSError,
+        UnicodeError,
+        RecursionError,
+        subprocess.SubprocessError,
+    ):
         sys.stderr.write("Input or output validation failed. Check the documented local profile.\n")
         return 2

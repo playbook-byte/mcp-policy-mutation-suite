@@ -1,6 +1,7 @@
 """A local allow-list mutation example with an independent case oracle."""
 
 from copy import deepcopy
+from pathlib import Path
 
 
 def evaluate_legacy(payload):
@@ -40,8 +41,35 @@ def evaluate_legacy(payload):
     }
 
 
-def evaluate(payload: dict) -> dict:
+def evaluate(payload: dict, *, opa_binary: Path | None = None) -> dict:
     """Dispatch explicit v2 requests while preserving unversioned Day 1 inputs."""
+    if "adapter_profile" in payload:
+        from .adapters.mcp import PROFILE, decide
+        from .adapters.opa import PROFILE as OPA_PROFILE
+        from .adapters.opa import OPAAdapter
+        from .metrics import evaluate_scoped
+
+        if payload["adapter_profile"] not in {PROFILE, OPA_PROFILE}:
+            raise ValueError("unsupported mutation adapter")
+        if payload["adapter_profile"] == OPA_PROFILE:
+            if opa_binary is None:
+                raise ValueError("OPA profile requires an explicit selected binary")
+            evaluator = OPAAdapter(opa_binary)
+        else:
+            if opa_binary is not None:
+                raise ValueError("OPA binary only applies to the OPA profile")
+            evaluator = decide
+        request = {k: v for k, v in payload.items() if k != "adapter_profile"}
+        report = evaluate_scoped(request, decide=evaluator)
+        report.update(
+            profile="adapter-policy-mutations-v3",
+            adapter_profile=payload["adapter_profile"],
+            integration="actual-local-process",
+            external_effects=0,
+        )
+        return report
+    if opa_binary is not None:
+        raise ValueError("OPA binary requires an explicit OPA adapter profile")
     if "schema_version" in payload:
         from .metrics import evaluate_scoped
 
