@@ -120,7 +120,7 @@ The CI matrix runs Python 3.10 and 3.12, the regression suite, source example an
 
 ## Supported scope and next milestones
 
-The v2 evaluator supports exact-token tool/role/resource lists, literal wildcards, deny precedence, approval gates and bounded call counts. MCP transport and OPA/Cedar integrations remain planned.
+The v2 evaluator supports exact-token tool/role/resource lists, literal wildcards, deny precedence, approval gates and bounded call counts. Day 3 adds the bundled MCP stdio test server and optional OPA 1.0.1 CLI adapter. Arbitrary external MCP servers and Cedar remain unsupported.
 
 | Milestone | Declared scope |
 | --- | --- |
@@ -130,7 +130,7 @@ The v2 evaluator supports exact-token tool/role/resource lists, literal wildcard
 | Day 4 | One hundred original contract cases, mutation provenance, negative/recovery cases and kill-rate reports with explicit equivalent exclusions. |
 | Day 5 | Clean package install, fresh-clone MCP walkthrough, coverage report, contribution guide and versioned local release candidate. |
 
-Day 1 and Day 2 are implemented local profiles. Day 3 onward describes planned work. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
