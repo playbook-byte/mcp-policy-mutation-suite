@@ -40,13 +40,13 @@
   },
   "false_accepts": 0,
   "false_rejects": 0,
-  "fixture_provenance": "original-labelled-synthetic",
+  "fixture_provenance": "caller-supplied-labelled-corpus",
   "latency_ns": {
-    "max": 60105042,
+    "max": 60225299,
     "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
-    "min": 66851,
-    "p50": 164562,
-    "p95": 60105042,
+    "min": 58422,
+    "p50": 128399,
+    "p95": 60225299,
     "samples": 9
   },
   "live_provider_requests": 0,
@@ -352,7 +352,7 @@
     {
       "category": "contract_coverage",
       "checks_passed": true,
-      "elapsed_ns": 60105042,
+      "elapsed_ns": 60225299,
       "error_category": null,
       "expected_status": "pass",
       "id": "contracts-100",
@@ -364,7 +364,7 @@
     {
       "category": "baseline_failure",
       "checks_passed": true,
-      "elapsed_ns": 1701195,
+      "elapsed_ns": 1563784,
       "error_category": null,
       "expected_status": "fail",
       "id": "baseline-negative",
@@ -376,7 +376,7 @@
     {
       "category": "recovery",
       "checks_passed": true,
-      "elapsed_ns": 30483007,
+      "elapsed_ns": 25621250,
       "error_category": null,
       "expected_status": "pass",
       "id": "baseline-recovery",
@@ -388,7 +388,7 @@
     {
       "category": "malformed_contract",
       "checks_passed": true,
-      "elapsed_ns": 134027,
+      "elapsed_ns": 126692,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "boolean-budget",
@@ -400,7 +400,7 @@
     {
       "category": "malformed_contract",
       "checks_passed": true,
-      "elapsed_ns": 164562,
+      "elapsed_ns": 128399,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "duplicate-id",
@@ -412,7 +412,7 @@
     {
       "category": "malformed_contract",
       "checks_passed": true,
-      "elapsed_ns": 66851,
+      "elapsed_ns": 58422,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "unknown-policy",
@@ -424,7 +424,7 @@
     {
       "category": "malformed_contract",
       "checks_passed": true,
-      "elapsed_ns": 131912,
+      "elapsed_ns": 91570,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "wildcard-request",
@@ -436,7 +436,7 @@
     {
       "category": "malformed_contract",
       "checks_passed": true,
-      "elapsed_ns": 127976,
+      "elapsed_ns": 88486,
       "error_category": "schema_invalid",
       "expected_status": "invalid",
       "id": "boolean-label",
@@ -448,7 +448,7 @@
     {
       "category": "survivor_negative",
       "checks_passed": true,
-      "elapsed_ns": 22927176,
+      "elapsed_ns": 20868512,
       "error_category": null,
       "expected_status": "fail",
       "id": "insufficient-suite",
