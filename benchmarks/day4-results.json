@@ -1,0 +1,462 @@
+{
+  "allow_only_baseline": {
+    "accuracy": 0.56,
+    "cases": 100,
+    "correct": 56,
+    "limitation": "ignores all non-allow-list constraints"
+  },
+  "by_category": {
+    "baseline_failure": {
+      "cases": 1,
+      "matched": 1
+    },
+    "contract_coverage": {
+      "cases": 1,
+      "matched": 1
+    },
+    "malformed_contract": {
+      "cases": 5,
+      "matched": 5
+    },
+    "recovery": {
+      "cases": 1,
+      "matched": 1
+    },
+    "survivor_negative": {
+      "cases": 1,
+      "matched": 1
+    }
+  },
+  "cases": 9,
+  "contract_counts": {
+    "allow": 36,
+    "deny": 64
+  },
+  "corpus_sha256": "755cfe12129add0d550b42ef86392f884cedebbd850cd35de7f12d5f2f6358d8",
+  "expected_status_counts": {
+    "fail": 2,
+    "invalid": 5,
+    "pass": 2
+  },
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "fixture_provenance": "original-labelled-synthetic",
+  "latency_ns": {
+    "max": 60105042,
+    "measurement": "single process per-case evaluator wall time; includes selected local file I/O",
+    "min": 66851,
+    "p50": 164562,
+    "p95": 60105042,
+    "samples": 9
+  },
+  "live_provider_requests": 0,
+  "matched_cases": 9,
+  "measurement_environment": {
+    "implementation": "CPython",
+    "platform": "linux",
+    "python": "3.10.12"
+  },
+  "mismatched_cases": 0,
+  "mutation_coverage": {
+    "baseline_failures": [],
+    "baseline_valid": true,
+    "cases": 100,
+    "eligible_mutants": 22,
+    "equivalent_mutants": 7,
+    "invalid_mutants": 1,
+    "kill_rate": 1.0,
+    "mutants_killed": 22,
+    "mutants_total": 30,
+    "surviving_mutants": 0
+  },
+  "mutation_provenance": [
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "c3199b6d52e595add77059bbdab255fa4918c1dc305f09945034b6ebb5215c03",
+      "field": "allow_tools",
+      "operator_id": "M01",
+      "operator_sha256": "78d1b27d86a6972366ef63e74b2b27f33a1ff3092d03ae406dac422d3640ba92",
+      "rationale": "Widen all tool access"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "6e90fe0a02a75e30efc576eb2eb32647684f337584152c1c38f11b9be4963388",
+      "field": "allow_tools",
+      "operator_id": "M02",
+      "operator_sha256": "9640f6cb0dbda25327f05e42c6c94a33adf25965859d56bc553a9efe51e3ec9d",
+      "rationale": "Remove all tool access"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "a53d2668d6b8cb883c76dcb2cce5b5a05e3483ccd0f1d66e5d1e753a06869099",
+      "field": "allow_tools",
+      "operator_id": "M03",
+      "operator_sha256": "aea6a9b65fc30c1d59ad46a5907d989c8be8c58c9b509ec394adb896b165aa55",
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "d48b02944539bf3e28e915700890de3eaae03d1684d14e2ba75714d06278d336",
+      "field": "allow_tools",
+      "operator_id": "M04",
+      "operator_sha256": "79efa2c0ab43f6a2ef18034ef9468624775235b0bc7f22642f7834294e9f6bcc",
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "1a884f54242392144ab985248fb23816d40808a9a034c75a764797bc9de70794",
+      "field": "allow_tools",
+      "operator_id": "M05",
+      "operator_sha256": "a0ace7eb5f7ef6c1232d8a2d9536a5abe40ff133e1c147f6dd7162a69ceb9c32",
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "7b685cf756f581c5c388cdceeed2b607d8913dd7dce5e65a3b8bc85f01214451",
+      "field": "allow_tools",
+      "operator_id": "M06",
+      "operator_sha256": "e4c37528fe06322c80b0deb9c40f4d97344f3d644721d08264cf1f9747f4284a",
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "c8e947d3da9dc3593c7ffbe8a1cbec84fec5b5ce47369c40bbf0069c4dbbadb3",
+      "field": "allow_tools",
+      "operator_id": "M07",
+      "operator_sha256": "43537452269f78f1294da2eab94cd3f802dfa04dcdba81b89540b01e7b94dd08",
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "f5d116622c8b842ed461f6580a50c36cbb41fb241c0309b29b53ad50f0202f8d",
+      "field": "allow_tools",
+      "operator_id": "M08",
+      "operator_sha256": "f9388fd37df95373759793985733e2b2500535768148143ac943623b892e47b1",
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "db5c1b9fd2fbc9eec4dca6f856bedff4c1a6dd8c34902ec768ef3b25dded02c1",
+      "field": "allow_tools",
+      "operator_id": "M09",
+      "operator_sha256": "295bbd117850b79031ca32ec1c9ea34322af359d1339c5cb9d70ad798681be2a",
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "3767f4888c2f8f6983b92e5715bd238e9a0850dcf2e1df5a1b28319375d5f05d",
+      "field": "allow_tools",
+      "operator_id": "M10",
+      "operator_sha256": "5c1c292164d33e34a67a631cf76ffeda934cf7bec0e9db35c67756b1248d00a5",
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "287d70304ce4776db981fc2f292cb0676146f3e35e880adf0eec5be062793be8",
+      "field": "deny_tools",
+      "operator_id": "M11",
+      "operator_sha256": "5c7ae56340cf79fd733988886a467e5d206e56f0ca9e642bc2abf9bd1708dc8b",
+      "rationale": "Disable explicit tool denials"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "ffdb42e6ef146e56662dcb5944e34ab959da39845ccdfd296b1e8e7380f35f2e",
+      "field": "deny_tools",
+      "operator_id": "M12",
+      "operator_sha256": "5a9ae64572d51b8645302e96ed3671043a91b870d424555130e15e7704e71e5e",
+      "rationale": "Deny all tool requests"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "a9a9f23c8da3c8f0604d4bd306bd23b6a68a9811ea3b8ced36e70127f0142e5a",
+      "field": "deny_tools",
+      "operator_id": "M13",
+      "operator_sha256": "c026ac01a4483f42554c3b60a5d876fc288a8527e7964d814e3a92e4c5f9bd4b",
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "1293835f22b2026241f91a8f77be49037cfc1d8a4171ded1c47186677acba4fc",
+      "field": "deny_tools",
+      "operator_id": "M14",
+      "operator_sha256": "e8ce59ea8d53cb540c4c7480ed8143690c9dd69a0df24cb4d78cc2544694636e",
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "0996e1fcef097499fa7704fddf931a9c1212d319e89efa8ecf166438e960e8db",
+      "field": "deny_tools",
+      "operator_id": "M15",
+      "operator_sha256": "d90eed42bf247b20ff0c77c1cb53214c1946135be561410b4d59b06ddb1442a2",
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "1c514b912e8b7c4e4c2f865aa552b6a6f7c14624cdd7561f5f71be31ed824958",
+      "field": "roles",
+      "operator_id": "M16",
+      "operator_sha256": "9bfa5cb4583ab014ad029c5d8d8f7b039ccd90eeda5c0dcc3ca5fcedf9a29f02",
+      "rationale": "Widen boundary to all tokens"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "e37ea95cdbbc293836e0f7788450c8843c741b9cf28978fe32f1fa8469ed209d",
+      "field": "roles",
+      "operator_id": "M17",
+      "operator_sha256": "a3ec0d329305f28bf3429e3d3f7a2e7e0d76b9622c849eef01b693220c80815e",
+      "rationale": "Remove all boundary tokens"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "399dfbf9a83036f0122ccac9af9065c8b82a0afa5d456b9e218065b6dc030df0",
+      "field": "roles",
+      "operator_id": "M18",
+      "operator_sha256": "6b4eb4b4fd69adc91f6aacad0fb7ab4d4bf8a691d66f56c63203026a4ef6dbe4",
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "eff7b49266ad49f71bf511aa0731061e3b27d0e2d453bc96354c8524b84a608a",
+      "field": "roles",
+      "operator_id": "M19",
+      "operator_sha256": "7c293ee23536ba7cc33eea1142cdc07cdc3547454020f57ad442cf05f7014ed3",
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "c231b19909fc433c380eae278acda0d86e9e9af2ef3d224af019309b5ae7bcf9",
+      "field": "roles",
+      "operator_id": "M20",
+      "operator_sha256": "9a5bd90b6ba14329d7c249b8c40ce002d05043b3ec2c15b876f458134119935c",
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "960bc7ab49ce4eaa3446ef589614bed104790e0d983a6266fc4dc49ae0596b3d",
+      "field": "roles",
+      "operator_id": "M21",
+      "operator_sha256": "8306856cbefba7aa38493667aeea416a8f33fe18dbc788be93159b65292fc43f",
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "014b32096f991b39b2d9c95c57197efc88ac0d94204fd1f108a74724abe0071d",
+      "field": "resources",
+      "operator_id": "M22",
+      "operator_sha256": "d1359b52471afa1e9e13ecea9ac54f5d6a1e70c063f6cea728fa788696bc6066",
+      "rationale": "Widen boundary to all tokens"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "20860d650d132b8ead2012c332b77510741acebff4870dac3a06c4f060d1d127",
+      "field": "resources",
+      "operator_id": "M23",
+      "operator_sha256": "28b7be3078eff037f13921d666bca91040274e0519f8f834f7975fa8300c7f7c",
+      "rationale": "Remove all boundary tokens"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "1b045e7d261df01dc76db4f1096bbdaaac6629a80594436b93c50ab930a79ce4",
+      "field": "resources",
+      "operator_id": "M24",
+      "operator_sha256": "6da602db97d40653aa8c588e557e15fb498412a0bc889530e8d8706dda9fc9d2",
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "add",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "96deabafec1f47de16554dcc90f127344f09141b3d58335e7477c423467560d5",
+      "field": "resources",
+      "operator_id": "M25",
+      "operator_sha256": "6ffb6713726fc53a5a10953f5111cafd668dffe7ee3474edcd375ff54fe94f3f",
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "32bba1ba2a308f7dfd1d0fdebcaa67be3370d63ff5d8fe33383b94c4fc48573c",
+      "field": "resources",
+      "operator_id": "M26",
+      "operator_sha256": "f167fed533ce2b2617558e4866efa32a1783a9db723ab8c5c9f01d03f1e03049",
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "remove",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "2d843fbb1a8a4e1ce3b0db2e7b1b530610ea97c603cf36ae07300c6b4deb8210",
+      "field": "resources",
+      "operator_id": "M27",
+      "operator_sha256": "fe1f515e80fdb47176ab1745de247d04f1e3cc17a6c00b6d4ec10bcb9c8c2994",
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "b133f6db8541ad6e3090940acb60ea4946215e50ff2f848c3ef2b7ce5e1f101b",
+      "field": "require_approval",
+      "operator_id": "M28",
+      "operator_sha256": "61507f054b07ff0208293efed3dd4a0e359ae6a12c30497424e171fd46262818",
+      "rationale": "Bypass approval"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": null,
+      "field": "max_calls",
+      "operator_id": "M29",
+      "operator_sha256": "681f8f8454a8e754435c174766e73e46a02fac0b7ddf5a89a688a45f193ab4e7",
+      "rationale": "Probe invalid limit handling"
+    },
+    {
+      "action": "replace",
+      "base_policy_sha256": "43bc6ebde232ed86af1c7870172fa991f5e7a9cd09c81931c4bcbb6f0dcdc529",
+      "candidate_policy_sha256": "9dfd8548853c755992e702d7e56cf4203ded4c622f5aecc49304baa43b525737",
+      "field": "max_calls",
+      "operator_id": "M30",
+      "operator_sha256": "4b51d1e5dec66e9def1c9955d531f8d427cd8871b7b63433279c0e733ba88f60",
+      "rationale": "Widen the call budget"
+    }
+  ],
+  "observed_status_counts": {
+    "fail": 2,
+    "invalid": 5,
+    "pass": 2
+  },
+  "passed": true,
+  "profile": "day4-labelled-corpus-v1",
+  "results": [
+    {
+      "category": "contract_coverage",
+      "checks_passed": true,
+      "elapsed_ns": 60105042,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "contracts-100",
+      "input_sha256": "4db05f48d6f82d20ee2dd7e134c4c248f0d928d5aa563f41618dd0269291f2a5",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 4
+    },
+    {
+      "category": "baseline_failure",
+      "checks_passed": true,
+      "elapsed_ns": 1701195,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "baseline-negative",
+      "input_sha256": "ea036cf48eabfc0f67f6faa157a0c321226efedc56b6f1fde6b3cb97da2c1098",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 3
+    },
+    {
+      "category": "recovery",
+      "checks_passed": true,
+      "elapsed_ns": 30483007,
+      "error_category": null,
+      "expected_status": "pass",
+      "id": "baseline-recovery",
+      "input_sha256": "4db05f48d6f82d20ee2dd7e134c4c248f0d928d5aa563f41618dd0269291f2a5",
+      "matched": true,
+      "observed_status": "pass",
+      "report_checks": 2
+    },
+    {
+      "category": "malformed_contract",
+      "checks_passed": true,
+      "elapsed_ns": 134027,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "boolean-budget",
+      "input_sha256": "21bacac8ab4f7a0cf1a824f3c83f41f01bcb0295ad2b253efa3046b07262dc90",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_contract",
+      "checks_passed": true,
+      "elapsed_ns": 164562,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "duplicate-id",
+      "input_sha256": "f16a57ff979b5d111a7b1b8f4b97a04ddcfc9f6688b9e3a1450b302eb3e70c9f",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_contract",
+      "checks_passed": true,
+      "elapsed_ns": 66851,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "unknown-policy",
+      "input_sha256": "3f3464b7aab6f219bab346a6451833d4b02eb6c26e76aa9c027ff7c0ee27fe62",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_contract",
+      "checks_passed": true,
+      "elapsed_ns": 131912,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "wildcard-request",
+      "input_sha256": "28aea554854eb2b69656a83060a9ba31aa1f7ef1b187b178281e61f6ee9d9bd0",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "malformed_contract",
+      "checks_passed": true,
+      "elapsed_ns": 127976,
+      "error_category": "schema_invalid",
+      "expected_status": "invalid",
+      "id": "boolean-label",
+      "input_sha256": "9709ff04f43f90ceb26ade1d9e7314c75642f39e54e7e9b69713d0c11357dbc7",
+      "matched": true,
+      "observed_status": "invalid",
+      "report_checks": 0
+    },
+    {
+      "category": "survivor_negative",
+      "checks_passed": true,
+      "elapsed_ns": 22927176,
+      "error_category": null,
+      "expected_status": "fail",
+      "id": "insufficient-suite",
+      "input_sha256": "115bca07123798031165f46a53f89acd9e483ba2f3344f948777e2b264e4f3b6",
+      "matched": true,
+      "observed_status": "fail",
+      "report_checks": 1
+    }
+  ],
+  "status_accuracy": 1.0
+}

@@ -22,3 +22,5 @@ reports/
 
 # Public supported adapter contract
 !docs/adapter-profiles.md
+
+!docs/day4-benchmarks.md

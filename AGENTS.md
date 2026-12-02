@@ -46,3 +46,7 @@ execute fixture-supplied commands, Rego, endpoints or credentials. Treat undefin
 or partial decisions as validation failures, not false/deny. Keep optional test
 skips distinct from actual OPA evidence. Regenerate Day 3 expected examples only
 from observed CLI output; preserve earlier fixtures and compatibility.
+
+## Day 4 corpus integrity
+
+Keep fixture labels independent of evaluator output. A benchmark pass means all labelled statuses and report checks matched; expected negative/invalid cases are not successful domain evaluations. Preserve exact denominators, input hashes, baseline limitations and descriptive timing. Never tune labels to conceal a failed case or publish real private inputs. No live requests are authorized by an offline benchmark.

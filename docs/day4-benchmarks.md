@@ -1,0 +1,11 @@
+# Day 4 mutation corpus and benchmark
+
+The 100 original concrete contract requests in examples/day4-contracts.json are labelled from six requirements: explicit tool allow/deny, role/resource boundaries, inclusive call budget 0–3 and approval. The partitions contain 36 allows and 64 denies. Distinct request tuples, not cosmetic IDs, establish uniqueness. Labels are written as constants in the source fixture; the production evaluator does not generate them.
+
+`examples/day4.json` wraps that suite plus deliberately corrupted baseline, recovery, malformed contract and insufficient-suite cases in `day4-labelled-corpus-v1` (schema 4). Its `passed` means every declared status and report check matched; negative cases correctly returning fail/invalid count as matched expectations. Nested corpora and duplicate IDs are rejected. Existing v1/v2/adapters remain unchanged.
+
+The main report includes actual mutation classifications and 30 operator provenance records (operator field/action/rationale/hash, base-policy hash and candidate hash where valid). Eligible mutants alone form the kill-rate denominator; invalid and exhaustively proven equivalent operators are excluded. A broken baseline skips mutation scoring, with null kill rate, rather than creating misleading kills. The deliberately weak allow-only baseline ignores role/resource/approval/budget/deny constraints and is reported separately. These are corpus-specific results, not authorization correctness for arbitrary policies.
+
+Run `PYTHONPATH=src python -m mcp_policy_mutation --input examples/day4.json` for deterministic results, or `PYTHONPATH=src python tools/run_benchmark.py --timing` for measured per-case wall times and p50/p95. `benchmarks/day4-results.json` is an observed local run, including environment and input hashes; timing is descriptive and is not a CI threshold. `examples/day4.expected.json` is the observed deterministic report, reproduced independently through source and installed-wheel CLIs. Do not treat these fixtures as live-server compatibility evidence.
+
+Common runner limits: 500 cases, 2 MiB envelope, 200,000 JSON nodes, depth 96; underlying evaluator limits still apply. Diagnostics emit fixed error categories and synthetic case IDs, never raw exception text. Sanitized fixtures are original Apache-2.0 material. Day 5 clean-clone release work remains pending.

@@ -130,7 +130,7 @@ The v2 evaluator supports exact-token tool/role/resource lists, literal wildcard
 | Day 4 | One hundred original contract cases, mutation provenance, negative/recovery cases and kill-rate reports with explicit equivalent exclusions. |
 | Day 5 | Clean package install, fresh-clone MCP walkthrough, coverage report, contribution guide and versioned local release candidate. |
 
-Days 1–3 are implemented within the pinned profiles documented below. Days 4–5 remain planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
+Days 1–4 are implemented within the pinned profiles documented below. Day 5 release work remains planned. Keep measured compatibility, security and performance tied to the exact code and fixtures used.
 
 ## Contributing and security
 
@@ -196,3 +196,9 @@ mcp-policy-mutation-suite --input examples/day3-opa.json --opa-binary /absolute/
 [Adapter profiles, supported fields and limits](docs/adapter-profiles.md) document the pinned MCP 2025-06-18 decision-only server and OPA 1.0.1 fixed Rego query. These adapters preserve labelled case IDs and feed actual process results into baseline/mutation scoring. Fixtures are synthetic; no external tools, production resources or paid APIs run. The optional OPA binary is never fetched by the package.
 
 The default test suite runs the actual bundled MCP server. Set `PLAYBOOK_OPA_BINARY` to select the optional real OPA test; otherwise that one integration test is explicitly skipped. CI selects and checksum-verifies the official Linux OPA binary. New runtime subprocesses are bounded and source/package behavior is checked together.
+
+## Day 4 — labelled corpus and measured results
+
+Run `mcp-policy-mutation-suite --input examples/day4.json` for the deterministic corpus report. 9 labelled suite cases matched their status and report checks in the observed run. Read [method, baseline, denominators and limitations](docs/day4-benchmarks.md), [sanitized corpus](examples/day4.json), [deterministic expected report](examples/day4.expected.json) and [measured local results](benchmarks/day4-results.json).
+
+`PYTHONPATH=src python tools/run_benchmark.py --timing` reproduces descriptive per-case latency. A corpus pass includes correctly rejected negative/invalid cases; it does not mean every underlying operation succeeded. Inputs are original synthetic fixtures. No live-provider probes or production-performance claims are included.
