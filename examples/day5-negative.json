@@ -1,0 +1,235 @@
+{
+  "schema_version": 2,
+  "policy": {
+    "allow_tools": [
+      "read",
+      "query",
+      "list"
+    ],
+    "deny_tools": [
+      "delete",
+      "admin",
+      "transfer"
+    ],
+    "roles": [
+      "analyst",
+      "auditor"
+    ],
+    "resources": [
+      "public",
+      "logs"
+    ],
+    "max_calls": 3,
+    "require_approval": true
+  },
+  "cases": [
+    {
+      "id": "case-001",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-002",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-003",
+      "tool": "read",
+      "role": "auditor",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-004",
+      "tool": "read",
+      "role": "auditor",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-005",
+      "tool": "query",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-006",
+      "tool": "query",
+      "role": "analyst",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-007",
+      "tool": "query",
+      "role": "auditor",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-008",
+      "tool": "query",
+      "role": "auditor",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-009",
+      "tool": "list",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-010",
+      "tool": "list",
+      "role": "analyst",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-011",
+      "tool": "list",
+      "role": "auditor",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-012",
+      "tool": "list",
+      "role": "auditor",
+      "resource": "logs",
+      "calls": 1,
+      "approved": true,
+      "expected": true
+    },
+    {
+      "id": "case-013",
+      "tool": "write",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-014",
+      "tool": "export",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-015",
+      "tool": "delete",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-016",
+      "tool": "admin",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-017",
+      "tool": "transfer",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-018",
+      "tool": "read",
+      "role": "operator",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-019",
+      "tool": "read",
+      "role": "guest",
+      "resource": "public",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-020",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "private",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-021",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "secrets",
+      "calls": 1,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-022",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 4,
+      "approved": true,
+      "expected": false
+    },
+    {
+      "id": "case-023",
+      "tool": "read",
+      "role": "analyst",
+      "resource": "public",
+      "calls": 1,
+      "approved": false,
+      "expected": false
+    }
+  ],
+  "adapter_profile": "mcp-local-stdio-2025-06-18-v1"
+}

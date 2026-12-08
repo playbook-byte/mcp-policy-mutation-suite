@@ -1,0 +1,21 @@
+{
+  "adapter_profile": "mcp-local-stdio-2025-06-18-v1",
+  "baseline_failures": [
+    "case-001"
+  ],
+  "baseline_valid": false,
+  "cases": 23,
+  "eligible_mutants": 0,
+  "equivalent_mutants": 0,
+  "evaluation_skipped": "baseline_failure",
+  "external_effects": 0,
+  "integration": "actual-local-process",
+  "invalid_mutants": 0,
+  "kill_rate": null,
+  "mutants": [],
+  "mutants_killed": 0,
+  "mutants_total": 30,
+  "passed": false,
+  "profile": "adapter-policy-mutations-v3",
+  "surviving_mutants": 0
+}

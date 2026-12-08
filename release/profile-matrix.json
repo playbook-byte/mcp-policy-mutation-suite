@@ -1,0 +1,43 @@
+{
+  "release_version": "0.5.0rc1",
+  "package": "mcp_policy_mutation",
+  "console_script": "mcp-policy-mutation-suite",
+  "python": {
+    "minimum": "3.10",
+    "ci": [
+      "3.10",
+      "3.12"
+    ]
+  },
+  "profiles": [
+    {
+      "selector": "unversioned",
+      "scope": "local allow-list example"
+    },
+    {
+      "selector": "schema_version=2",
+      "scope": "finite scoped policy and 30 mutation operators"
+    },
+    {
+      "selector": "mcp-local-stdio-2025-06-18-v1",
+      "pin": "MCP 2025-06-18",
+      "scope": "fixed bundled local stdio test server"
+    },
+    {
+      "selector": "opa-cli-1.0.1-v1",
+      "pin": "OPA 1.0.1",
+      "scope": "explicit selected executable; exact selector documented in adapter-profiles.md"
+    },
+    {
+      "selector": "day4-labelled-corpus-v1",
+      "schema_version": 4
+    }
+  ],
+  "limits": "Finite exact-token local policy semantics only. The MCP server is fixed and effect-free; arbitrary servers and Cedar are unsupported. OPA is an optional trusted executable, selected explicitly with --opa-binary and exact version 1.0.1. Wildcards are literal tokens; this is not a production authorization service.",
+  "network_runtime": "none for default offline workflows",
+  "optional_live_probe": {
+    "status": "not-run",
+    "required": "selected credentials and an explicit budget"
+  },
+  "signature_verification": "not-applicable"
+}
