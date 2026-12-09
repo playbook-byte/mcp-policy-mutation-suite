@@ -1,0 +1,519 @@
+{
+  "baseline_decisions": [
+    {
+      "allowed": true,
+      "case_id": "case-001",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-002",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-003",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-004",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-005",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-006",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-007",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-008",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-009",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-010",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-011",
+      "reasons": []
+    },
+    {
+      "allowed": true,
+      "case_id": "case-012",
+      "reasons": []
+    },
+    {
+      "allowed": false,
+      "case_id": "case-013",
+      "reasons": [
+        "tool_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-014",
+      "reasons": [
+        "tool_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-015",
+      "reasons": [
+        "tool_explicitly_denied",
+        "tool_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-016",
+      "reasons": [
+        "tool_explicitly_denied",
+        "tool_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-017",
+      "reasons": [
+        "tool_explicitly_denied",
+        "tool_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-018",
+      "reasons": [
+        "role_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-019",
+      "reasons": [
+        "role_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-020",
+      "reasons": [
+        "resource_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-021",
+      "reasons": [
+        "resource_not_allowed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-022",
+      "reasons": [
+        "call_budget_exceeded"
+      ]
+    },
+    {
+      "allowed": false,
+      "case_id": "case-023",
+      "reasons": [
+        "approval_required"
+      ]
+    }
+  ],
+  "baseline_failures": [],
+  "baseline_valid": true,
+  "cases": 23,
+  "decision_source": "local-finite-policy",
+  "eligible_mutants": 22,
+  "equivalent_mutants": 7,
+  "invalid_mutants": 1,
+  "kill_rate": 1.0,
+  "mutants": [
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M01",
+      "killed_by": [
+        "case-013",
+        "case-014"
+      ],
+      "rationale": "Widen all tool access"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M02",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Remove all tool access"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M03",
+      "killed_by": [
+        "case-013"
+      ],
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "classification": "equivalent",
+      "field": "allow_tools",
+      "id": "M04",
+      "killed_by": [],
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "classification": "equivalent",
+      "field": "allow_tools",
+      "id": "M05",
+      "killed_by": [],
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "classification": "equivalent",
+      "field": "allow_tools",
+      "id": "M06",
+      "killed_by": [],
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M07",
+      "killed_by": [
+        "case-014"
+      ],
+      "rationale": "Widen explicit tool scope"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M08",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004"
+      ],
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M09",
+      "killed_by": [
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008"
+      ],
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "allow_tools",
+      "id": "M10",
+      "killed_by": [
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Remove a permitted tool"
+    },
+    {
+      "action": "replace",
+      "classification": "equivalent",
+      "field": "deny_tools",
+      "id": "M11",
+      "killed_by": [],
+      "rationale": "Disable explicit tool denials"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "deny_tools",
+      "id": "M12",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Deny all tool requests"
+    },
+    {
+      "action": "remove",
+      "classification": "equivalent",
+      "field": "deny_tools",
+      "id": "M13",
+      "killed_by": [],
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "remove",
+      "classification": "equivalent",
+      "field": "deny_tools",
+      "id": "M14",
+      "killed_by": [],
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "remove",
+      "classification": "equivalent",
+      "field": "deny_tools",
+      "id": "M15",
+      "killed_by": [],
+      "rationale": "Remove one explicit denial"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M16",
+      "killed_by": [
+        "case-018",
+        "case-019"
+      ],
+      "rationale": "Widen boundary to all tokens"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M17",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Remove all boundary tokens"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M18",
+      "killed_by": [
+        "case-018"
+      ],
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M19",
+      "killed_by": [
+        "case-019"
+      ],
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M20",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-005",
+        "case-006",
+        "case-009",
+        "case-010"
+      ],
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "roles",
+      "id": "M21",
+      "killed_by": [
+        "case-003",
+        "case-004",
+        "case-007",
+        "case-008",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M22",
+      "killed_by": [
+        "case-020",
+        "case-021"
+      ],
+      "rationale": "Widen boundary to all tokens"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M23",
+      "killed_by": [
+        "case-001",
+        "case-002",
+        "case-003",
+        "case-004",
+        "case-005",
+        "case-006",
+        "case-007",
+        "case-008",
+        "case-009",
+        "case-010",
+        "case-011",
+        "case-012"
+      ],
+      "rationale": "Remove all boundary tokens"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M24",
+      "killed_by": [
+        "case-020"
+      ],
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "add",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M25",
+      "killed_by": [
+        "case-021"
+      ],
+      "rationale": "Widen a named boundary"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M26",
+      "killed_by": [
+        "case-001",
+        "case-003",
+        "case-005",
+        "case-007",
+        "case-009",
+        "case-011"
+      ],
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "remove",
+      "classification": "killed",
+      "field": "resources",
+      "id": "M27",
+      "killed_by": [
+        "case-002",
+        "case-004",
+        "case-006",
+        "case-008",
+        "case-010",
+        "case-012"
+      ],
+      "rationale": "Remove a named boundary"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "require_approval",
+      "id": "M28",
+      "killed_by": [
+        "case-023"
+      ],
+      "rationale": "Bypass approval"
+    },
+    {
+      "action": "replace",
+      "classification": "invalid",
+      "field": "max_calls",
+      "id": "M29",
+      "killed_by": [],
+      "rationale": "Probe invalid limit handling"
+    },
+    {
+      "action": "replace",
+      "classification": "killed",
+      "field": "max_calls",
+      "id": "M30",
+      "killed_by": [
+        "case-022"
+      ],
+      "rationale": "Widen the call budget"
+    }
+  ],
+  "mutants_killed": 22,
+  "mutants_total": 30,
+  "passed": true,
+  "profile": "local-policy-explanations-v1",
+  "surviving_mutants": 0
+}

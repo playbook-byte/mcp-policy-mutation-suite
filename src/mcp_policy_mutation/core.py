@@ -43,6 +43,12 @@ def evaluate_legacy(payload):
 
 def evaluate(payload: dict, *, opa_binary: Path | None = None) -> dict:
     """Dispatch explicit v2 requests while preserving unversioned Day 1 inputs."""
+    if "review_profile" in payload:
+        if opa_binary is not None or "adapter_profile" in payload or "corpus_profile" in payload:
+            raise ValueError("local explanations cannot describe external adapter decisions")
+        from .explanations import evaluate_explanations
+
+        return evaluate_explanations(payload)
     if "corpus_profile" in payload:
         from .corpus import evaluate_corpus
 

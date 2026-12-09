@@ -65,15 +65,25 @@ class Policy:
 
     def permits(self, tool: str, role: str, resource: str, calls: int, approved: bool) -> bool:
         """Evaluate exactly one request; explicit denials win over wildcards."""
-        return (
-            tool not in self.deny_tools
-            and "*" not in self.deny_tools
-            and (tool in self.allow_tools or "*" in self.allow_tools)
-            and (role in self.roles or "*" in self.roles)
-            and (resource in self.resources or "*" in self.resources)
-            and 0 <= calls <= self.max_calls
-            and (approved or not self.require_approval)
+        return not self.denial_reasons(tool, role, resource, calls, approved)
+
+    def denial_reasons(
+        self, tool: str, role: str, resource: str, calls: int, approved: bool
+    ) -> tuple[str, ...]:
+        """Return every failed local predicate in stable order, without request values.
+
+        These reasons describe this finite local language only. They are not
+        explanations of an external authorization engine's internal decisions.
+        """
+        predicates = (
+            (tool in self.deny_tools or "*" in self.deny_tools, "tool_explicitly_denied"),
+            (tool not in self.allow_tools and "*" not in self.allow_tools, "tool_not_allowed"),
+            (role not in self.roles and "*" not in self.roles, "role_not_allowed"),
+            (resource not in self.resources and "*" not in self.resources, "resource_not_allowed"),
+            (not 0 <= calls <= self.max_calls, "call_budget_exceeded"),
+            (self.require_approval and not approved, "approval_required"),
         )
+        return tuple(reason for failed, reason in predicates if failed)
 
 
 def parse_cases(value: object) -> list[Request]:

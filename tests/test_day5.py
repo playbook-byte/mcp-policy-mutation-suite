@@ -44,5 +44,5 @@ class ReleaseTests(unittest.TestCase):
 
     def test_release_versions_match(self):
         matrix = json.loads((ROOT / "release/profile-matrix.json").read_text())
-        self.assertEqual(matrix["release_version"], "0.5.0rc1")
-        self.assertIn("version = 0.5.0rc1", (ROOT / "setup.cfg").read_text())
+        self.assertEqual(matrix["release_version"], "0.5.0rc2")
+        self.assertIn("version = 0.5.0rc2", (ROOT / "setup.cfg").read_text())
